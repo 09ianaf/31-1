@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080909">
+  <title>Una sorpresa para ti 💚</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <main>
+    <section id="countdown-screen" class="screen active">
+      <div class="eyebrow"><span class="star">✦</span> UNA NOCHE ESPECIAL <span class="star">✦</span></div>
+      <h1>Algo bonito<br><em>está por llegar</em></h1>
+      <p class="intro">Hay momentos que merecen empezar de una forma especial.</p>
+      <div class="countdown" aria-live="polite">
+        <div><strong id="days">00</strong><span>DÍAS</span></div><i>:</i>
+        <div><strong id="hours">00</strong><span>HORAS</span></div><i>:</i>
+        <div><strong id="minutes">00</strong><span>MINUTOS</span></div><i>:</i>
+        <div><strong id="seconds">00</strong><span>SEGUNDOS</span></div>
+      </div>
+      <p id="countdown-note" class="muted">La sorpresa se abrirá al comenzar el 1 de enero de 2027.</p>
+      <button id="open-button" class="gold-button hidden">Abrir <span>✦</span></button>
+      <div class="bottom-mark">31 · 12 · 2026 <span>✧</span> 01 · 01 · 2027</div>
+    </section>
+    <section id="cinematic-screen" class="screen cinematic" aria-live="polite">
+      <div class="cinema-glow"></div>
+      <div id="cinema-line-one" class="cinema-line">Feliz año, peque <span class="green-heart">♥</span></div>
+      <div id="cinema-line-two" class="cinema-line second">Por más años juntos</div>
+      <button id="continue-button" class="gold-button hidden">Continuar <span>→</span></button>
+    </section>
+    <section id="home-screen" class="screen">
+      <div class="eyebrow"><span class="star">✦</span> 2027 · UN NUEVO CAPÍTULO <span class="star">✦</span></div>
+      <h1>Feliz año,<br><em>peque.</em> <span class="green-heart">♥</span></h1>
+      <p class="intro">Preparé unas cositas para empezar el año contigo.</p>
+      <div class="menu-grid">
+        <button class="menu-card" data-page="website-page"><span class="card-number">01</span><span class="card-title">Nuestra página web</span><span class="card-subtitle">Un rincón nuestro</span><span class="card-arrow">↗</span></button>
+        <button class="menu-card" data-page="christmas-page"><span class="card-number">02</span><span class="card-title">Cosas que te he hecho estas Navidades</span><span class="card-subtitle">Pequeñas sorpresas para ti</span><span class="card-arrow">↗</span></button>
+        <button class="menu-card" data-page="last-gift-page"><span class="card-number">03</span><span class="card-title">Tu último regalo</span><span class="card-subtitle">Hay algo más que quiero enseñarte</span><span class="card-arrow">↗</span></button>
+      </div>
+      <div class="bottom-mark">HECHO CON MUCHO CARIÑO <span class="green-heart">♥</span></div>
+    </section>
+    <section id="website-page" class="screen detail-screen">
+      <button class="back-button">← Volver</button><div class="eyebrow">01 · NUESTRO RINCÓN</div>
+      <h2>Nuestra página<br><em>web</em></h2>
+      <p class="detail-copy">Aquí tienes nuestro pequeño espacio, donde guardamos un montón de cosas que son nuestras.</p>
+      <a id="website-link" class="gold-button link-button hidden" href="#" target="_blank" rel="noopener">Entrar en nuestra página <span>↗</span></a>
+      <p class="edit-hint" id="website-hint">El enlace se añadirá cuando esté configurado.</p>
+    </section>
+    <section id="christmas-page" class="screen detail-screen">
+      <button class="back-button">← Volver</button><div class="eyebrow">02 · UNAS CUANTAS SORPRESAS</div>
+      <h2>Cosas que te he hecho<br><em>estas Navidades</em></h2>
+      <p class="detail-copy">Cada detalle tiene un poquito de tiempo, ilusión y mucho cariño. Aquí irán apareciendo tus sorpresas.</p>
+      <div id="christmas-items" class="gift-list"></div>
+      <p class="edit-hint" id="christmas-hint">Pronto podrás ver aquí todas tus sorpresas.</p>
+    </section>
+    <section id="last-gift-page" class="screen detail-screen">
+      <button class="back-button">← Volver</button><div class="eyebrow">03 · EL ÚLTIMO REGALO</div>
+      <h2>Una última<br><em>sorpresa para ti</em></h2>
+      <p class="detail-copy">Escanea este código con tu móvil. Te llevará a algo que he preparado especialmente para ti.</p>
+      <div class="qr-frame">
+        <div id="qr-placeholder" class="qr-placeholder"><span class="qr-cross">✦</span><span>AQUÍ IRÁ<br>TU CÓDIGO QR</span><small>La sorpresa está casi lista</small></div>
+        <img id="qr-image" class="hidden" alt="Código QR para abrir el regalo de Canva">
+      </div>
+      <a id="canva-link" class="text-link hidden" href="#" target="_blank" rel="noopener">O abrir la presentación aquí ↗</a>
+      <p class="edit-hint" id="qr-hint">El código QR aparecerá cuando añadas el enlace de Canva.</p>
+    </section>
+  </main>
+  <script src="config.js"></script><script src="script.js"></script>
+</body>
+</html>
