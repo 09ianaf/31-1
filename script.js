@@ -4,6 +4,7 @@ const previewMode=window.location.hash.toLowerCase().includes("preview");
 const $=id=>document.getElementById(id);
 const screens=[...document.querySelectorAll(".screen")];
 function showScreen(id){screens.forEach(screen=>screen.classList.toggle("active",screen.id===id));window.scrollTo({top:0,behavior:"smooth"});}
+if(new URLSearchParams(window.location.search).get("screen")==="home"||window.location.hash==="#home-screen"){showScreen("home-screen");}
 function pad(n){return String(n).padStart(2,"0");}
 function updateCountdown(){
   const remaining=target-Date.now();
@@ -32,10 +33,7 @@ $("open-button").addEventListener("click",()=>{
   setTimeout(()=>$("cinema-line-two").classList.add("show"),1900);
   setTimeout(()=>$("continue-button").classList.remove("hidden"),3700);
 });
-$("continue-button").addEventListener("click",event=>{
-  event.preventDefault();
-  showScreen("home-screen");
-});
+
 document.querySelectorAll(".menu-card").forEach(button=>button.addEventListener("click",()=>showScreen(button.dataset.page)));
 document.querySelectorAll(".back-button").forEach(button=>button.addEventListener("click",()=>showScreen("home-screen")));
 function setLink(anchor,url,hint){
