@@ -62,3 +62,8 @@ if(config.canvaUrl&&(config.canvaUrl.startsWith("https://")||config.canvaUrl.sta
   $("qr-placeholder").classList.add("hidden");$("qr-hint").classList.add("hidden");
   $("canva-link").href=config.canvaUrl;$("canva-link").classList.remove("hidden");
 }
+// Respaldo de navegación: garantiza que "Continuar" abra el menú principal.
+document.addEventListener("click",event=>{
+  const button=event.target.closest("#continue-button");
+  if(button){event.preventDefault();showScreen("home-screen");}
+});
