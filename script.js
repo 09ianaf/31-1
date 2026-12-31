@@ -47,7 +47,7 @@ setLink($("website-link"),config.websiteUrl,$("website-hint"));
 const gifts=Array.isArray(config.christmasGifts)?config.christmasGifts:[];
 const giftList=$("christmas-items");
 gifts.forEach((gift,index)=>{
-  const validUrl=typeof gift.url==="string"&&/^https?:\\/\\//i.test(gift.url);
+  const validUrl=typeof gift.url==="string"&&(gift.url.startsWith("https://")||gift.url.startsWith("http://"));
   const item=document.createElement(validUrl?"a":"article");
   item.className="gift-item"+(validUrl?"":" is-pending");
   if(validUrl){item.href=gift.url;item.target="_blank";item.rel="noopener noreferrer";item.setAttribute("aria-label","Abrir "+(gift.title||"sorpresa"));}
