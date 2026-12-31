@@ -1,17 +1,64 @@
 const config=window.SURPRISE_CONFIG||{};
 const target=new Date("2027-01-01T00:00:00+01:00").getTime();
+const previewMode=window.location.hash==="#preview";
 const $=id=>document.getElementById(id);
 const screens=[...document.querySelectorAll(".screen")];
 function showScreen(id){screens.forEach(screen=>screen.classList.toggle("active",screen.id===id));window.scrollTo({top:0,behavior:"smooth"});}
 function pad(n){return String(n).padStart(2,"0");}
-function updateCountdown(){const remaining=target-Date.now();if(remaining<=0){["days","hours","minutes","seconds"].forEach(id=>$(id).textContent="00");$("countdown-note").textContent="Ya ha llegado el momento.";$("open-button").classList.remove("hidden");return;}const seconds=Math.floor(remaining/1000);$("days").textContent=pad(Math.floor(seconds/86400));$("hours").textContent=pad(Math.floor(seconds%86400/3600));$("minutes").textContent=pad(Math.floor(seconds%3600/60));$("seconds").textContent=pad(seconds%60);}
-updateCountdown();setInterval(updateCountdown,1000);
-$("open-button").addEventListener("click",()=>{showScreen("cinematic-screen");$("cinema-line-one").classList.add("show");setTimeout(()=>$("cinema-line-two").classList.add("show"),1900);setTimeout(()=>$("continue-button").classList.remove("hidden"),3700);});
+function updateCountdown(){
+  const remaining=target-Date.now();
+  if(previewMode){
+    $("countdown-note").textContent="Vista previa activada: puedes probar la sorpresa completa.";
+    $("open-button").classList.remove("hidden");
+    return;
+  }
+  if(remaining<=0){
+    ["days","hours","minutes","seconds"].forEach(id=>$(id).textContent="00");
+    $("countdown-note").textContent="Ya ha llegado el momento.";
+    $("open-button").classList.remove("hidden");
+    return;
+  }
+  const seconds=Math.floor(remaining/1000);
+  $("days").textContent=pad(Math.floor(seconds/86400));
+  $("hours").textContent=pad(Math.floor(seconds%86400/3600));
+  $("minutes").textContent=pad(Math.floor(seconds%3600/60));
+  $("seconds").textContent=pad(seconds%60);
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+$("open-button").addEventListener("click",()=>{
+  showScreen("cinematic-screen");
+  $("cinema-line-one").classList.add("show");
+  setTimeout(()=>$("cinema-line-two").classList.add("show"),1900);
+  setTimeout(()=>$("continue-button").classList.remove("hidden"),3700);
+});
 $("continue-button").addEventListener("click",()=>showScreen("home-screen"));
 document.querySelectorAll(".menu-card").forEach(button=>button.addEventListener("click",()=>showScreen(button.dataset.page)));
 document.querySelectorAll(".back-button").forEach(button=>button.addEventListener("click",()=>showScreen("home-screen")));
-function setLink(anchor,url,hint){if(url&&/^https?:\/\//i.test(url)){anchor.href=url;anchor.classList.remove("hidden");if(hint)hint.classList.add("hidden");}else{anchor.removeAttribute("href");anchor.classList.add("hidden");if(hint)hint.classList.remove("hidden");}}
+function setLink(anchor,url,hint){
+  if(url&&/^https?:\\/\\//i.test(url)){
+    anchor.href=url;anchor.classList.remove("hidden");if(hint)hint.classList.add("hidden");
+  }else{
+    anchor.removeAttribute("href");anchor.classList.add("hidden");if(hint)hint.classList.remove("hidden");
+  }
+}
 setLink($("website-link"),config.websiteUrl,$("website-hint"));
 const gifts=Array.isArray(config.christmasGifts)?config.christmasGifts:[];
-if(gifts.length){$("christmas-hint").classList.add("hidden");gifts.forEach(gift=>{const item=document.createElement(gift.url?"a":"div");item.className="gift-item";if(gift.url&&/^https?:\/\//i.test(gift.url)){item.href=gift.url;item.target="_blank";item.rel="noopener";}const title=document.createElement("strong");title.textContent=gift.title||"Una sorpresa";const description=document.createElement("span");description.textContent=gift.description||"";item.append(title,description);$("christmas-items").append(item);});}
-if(config.canvaUrl&&/^https?:\/\//i.test(config.canvaUrl)){const qrUrl="https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=12&data="+encodeURIComponent(config.canvaUrl);$("qr-image").src=qrUrl;$("qr-image").classList.remove("hidden");$("qr-placeholder").classList.add("hidden");$("qr-hint").classList.add("hidden");$("canva-link").href=config.canvaUrl;$("canva-link").classList.remove("hidden");}
+if(gifts.length){
+  $("christmas-hint").classList.add("hidden");
+  gifts.forEach(gift=>{
+    const validUrl=gift.url&&/^https?:\\/\\//i.test(gift.url);
+    const item=document.createElement(validUrl?"a":"div");
+    item.className="gift-item";
+    if(validUrl){item.href=gift.url;item.target="_blank";item.rel="noopener";}
+    const title=document.createElement("strong");title.textContent=gift.title||"Una sorpresa";
+    const description=document.createElement("span");description.textContent=gift.description||"";
+    item.append(title,description);$("christmas-items").append(item);
+  });
+}
+if(config.canvaUrl&&/^https?:\\/\\//i.test(config.canvaUrl)){
+  const qrUrl="https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=12&data="+encodeURIComponent(config.canvaUrl);
+  $("qr-image").src=qrUrl;$("qr-image").classList.remove("hidden");
+  $("qr-placeholder").classList.add("hidden");$("qr-hint").classList.add("hidden");
+  $("canva-link").href=config.canvaUrl;$("canva-link").classList.remove("hidden");
+}
