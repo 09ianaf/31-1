@@ -36,7 +36,7 @@ $("continue-button").addEventListener("click",()=>showScreen("home-screen"));
 document.querySelectorAll(".menu-card").forEach(button=>button.addEventListener("click",()=>showScreen(button.dataset.page)));
 document.querySelectorAll(".back-button").forEach(button=>button.addEventListener("click",()=>showScreen("home-screen")));
 function setLink(anchor,url,hint){
-  if(url&&/^https?:\\/\\//i.test(url)){
+  if(url&&(url.startsWith("https://")||url.startsWith("http://"))){
     anchor.href=url;anchor.classList.remove("hidden");if(hint)hint.classList.add("hidden");
   }else{
     anchor.removeAttribute("href");anchor.classList.add("hidden");if(hint)hint.classList.remove("hidden");
@@ -47,7 +47,7 @@ const gifts=Array.isArray(config.christmasGifts)?config.christmasGifts:[];
 if(gifts.length){
   $("christmas-hint").classList.add("hidden");
   gifts.forEach(gift=>{
-    const validUrl=gift.url&&/^https?:\\/\\//i.test(gift.url);
+    const validUrl=gift.url&&(gift.url.startsWith("https://")||gift.url.startsWith("http://"));
     const item=document.createElement(validUrl?"a":"div");
     item.className="gift-item";
     if(validUrl){item.href=gift.url;item.target="_blank";item.rel="noopener";}
@@ -56,7 +56,7 @@ if(gifts.length){
     item.append(title,description);$("christmas-items").append(item);
   });
 }
-if(config.canvaUrl&&/^https?:\\/\\//i.test(config.canvaUrl)){
+if(config.canvaUrl&&(config.canvaUrl.startsWith("https://")||config.canvaUrl.startsWith("http://"))){
   const qrUrl="https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=12&data="+encodeURIComponent(config.canvaUrl);
   $("qr-image").src=qrUrl;$("qr-image").classList.remove("hidden");
   $("qr-placeholder").classList.add("hidden");$("qr-hint").classList.add("hidden");
