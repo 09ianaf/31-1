@@ -1,6 +1,6 @@
 const config=window.SURPRISE_CONFIG||{};
 const target=new Date("2027-01-01T00:00:00+01:00").getTime();
-const previewMode=window.location.hash==="#preview";
+const previewMode=window.location.hash.toLowerCase().includes("preview");
 const $=id=>document.getElementById(id);
 const screens=[...document.querySelectorAll(".screen")];
 function showScreen(id){screens.forEach(screen=>screen.classList.toggle("active",screen.id===id));window.scrollTo({top:0,behavior:"smooth"});}
@@ -32,7 +32,10 @@ $("open-button").addEventListener("click",()=>{
   setTimeout(()=>$("cinema-line-two").classList.add("show"),1900);
   setTimeout(()=>$("continue-button").classList.remove("hidden"),3700);
 });
-$("continue-button").addEventListener("click",()=>showScreen("home-screen"));
+$("continue-button").addEventListener("click",event=>{
+  event.preventDefault();
+  showScreen("home-screen");
+});
 document.querySelectorAll(".menu-card").forEach(button=>button.addEventListener("click",()=>showScreen(button.dataset.page)));
 document.querySelectorAll(".back-button").forEach(button=>button.addEventListener("click",()=>showScreen("home-screen")));
 function setLink(anchor,url,hint){
