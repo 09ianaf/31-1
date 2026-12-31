@@ -5,8 +5,8 @@
 */
 window.SURPRISE_CONFIG={
   websiteUrl:"https://09ianaf.github.io/erika-ian-recuerdos/?utm_source=chatgpt.com#photos",
-  canvaUrl:"",
+  canvaUrl:"https://canva.link/9a6b1qvxfsf9j48",
   christmasGifts:[
-    // {title:"Mi primer regalo",description:"Una pequeña sorpresa",url:"https://..."}
+    // Añadiremos aquí las sorpresas de Navidad cuando estén identificadas.
   ]
 };
