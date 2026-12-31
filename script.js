@@ -45,18 +45,27 @@ function setLink(anchor,url,hint){
 }
 setLink($("website-link"),config.websiteUrl,$("website-hint"));
 const gifts=Array.isArray(config.christmasGifts)?config.christmasGifts:[];
-if(gifts.length){
-  $("christmas-hint").classList.add("hidden");
-  gifts.forEach(gift=>{
-    const validUrl=gift.url&&(gift.url.startsWith("https://")||gift.url.startsWith("http://"));
-    const item=document.createElement(validUrl?"a":"div");
-    item.className="gift-item";
-    if(validUrl){item.href=gift.url;item.target="_blank";item.rel="noopener";}
-    const title=document.createElement("strong");title.textContent=gift.title||"Una sorpresa";
-    const description=document.createElement("span");description.textContent=gift.description||"";
-    item.append(title,description);$("christmas-items").append(item);
-  });
-}
+const giftList=$("christmas-items");
+gifts.forEach((gift,index)=>{
+  const validUrl=typeof gift.url==="string"&&/^https?:\\/\\//i.test(gift.url);
+  const item=document.createElement(validUrl?"a":"article");
+  item.className="gift-item"+(validUrl?"":" is-pending");
+  if(validUrl){item.href=gift.url;item.target="_blank";item.rel="noopener noreferrer";item.setAttribute("aria-label","Abrir "+(gift.title||"sorpresa"));}
+  const top=document.createElement("div");top.className="gift-topline";
+  const number=document.createElement("span");number.className="gift-number";number.textContent=String(index+1).padStart(2,"0")+" / "+String(gifts.length).padStart(2,"0");
+  const symbol=document.createElement("span");symbol.className="gift-symbol";symbol.textContent=validUrl?"✧":"· · ·";
+  top.append(number,symbol);
+  const body=document.createElement("div");
+  const title=document.createElement("strong");title.textContent=gift.title||"Una sorpresa";
+  const description=document.createElement("span");description.className="gift-description";description.textContent=gift.description||"Un detalle preparado para ti.";
+  body.append(title,description);
+  const bottom=document.createElement("div");bottom.className="gift-bottom";
+  const action=document.createElement("span");action.className="gift-action";action.textContent=validUrl?"DESCUBRIR SORPRESA":"PRÓXIMAMENTE";
+  bottom.append(action);
+  if(validUrl){const arrow=document.createElement("span");arrow.className="gift-arrow";arrow.textContent="↗";bottom.append(arrow);}
+  item.append(top,body,bottom);giftList.append(item);
+});
+$("christmas-hint").classList.toggle("hidden",gifts.length>0);
 if(config.canvaUrl&&(config.canvaUrl.startsWith("https://")||config.canvaUrl.startsWith("http://"))){
   const qrUrl="https://api.qrserver.com/v1/create-qr-code/?size=420x420&margin=12&data="+encodeURIComponent(config.canvaUrl);
   $("qr-image").src=qrUrl;$("qr-image").classList.remove("hidden");
